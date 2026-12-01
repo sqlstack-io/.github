@@ -14,6 +14,9 @@ The organization ruleset applies this workflow to Chio Labs public repositories.
 The workflow also runs on merge queue groups, because the ruleset requires it there. A no-op job
 lets that run succeed, leaving the queue's own required checks to decide.
 
-Draft and fork-based pull requests are intentionally excluded. A draft is handled when it becomes
-ready for review. Product workflows remain responsible for release-specific validation, while this
-organization workflow is the single owner of requesting auto-merge.
+Draft and fork-based pull requests are intentionally excluded. A ruleset workflow runs only on
+`opened`, `synchronize` and `reopened`, whatever `types` it lists, so marking a draft ready requests
+nothing: whoever marks it ready requests auto-merge with
+`gh pr merge <number> --auto --squash --match-head-commit <head sha>`. Product workflows remain
+responsible for release-specific validation, while this organization workflow requests auto-merge
+for every other pull request.
